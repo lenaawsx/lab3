@@ -1,0 +1,149 @@
+@import 'variables';
+
+// Миксин для кнопок
+@mixin btn($bg, $color) {
+  background-color: $bg;
+  color: $color;
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  &:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+  }
+}
+
+// Миксин для карточки
+@mixin card($bg, $shadow) {
+  background-color: $bg;
+  border-radius: 20px;
+  max-width: 380px;
+  margin: 2rem auto;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: $shadow;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+// Анимация появления
+@keyframes fadeInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+// Базовые стили
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 2rem 1rem;
+  transition: all 0.3s ease;
+}
+
+// Светлая тема
+body.light {
+  background-color: $bg-light;
+  color: $text-light;
+
+  .card {
+    @include card($card-bg-light, $shadow-light);
+    animation: fadeInUp 0.7s ease forwards;
+
+    img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid $primary-light;
+      box-shadow: 0 6px 12px rgba(255,111,0,0.3);
+      margin-bottom: 1rem;
+      transition: transform 0.3s;
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
+
+    h2 {
+      color: $primary-light;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin: 0.3rem 0;
+    }
+
+    p.accent {
+      color: $secondary-light;
+      font-weight: bold;
+    }
+  }
+
+  button {
+    @include btn($primary-light, #fff);
+  }
+}
+
+// Тёмная тема
+body.dark {
+  background-color: $bg-dark;
+  color: $text-dark;
+
+  .card {
+    @include card($card-bg-dark, $shadow-dark);
+
+    img {
+      width: 120px;           // фиксируем ширину
+      height: 120px;          // фиксируем высоту
+      border-radius: 50%;     // круглая форма
+      object-fit: cover;      // сохраняем пропорции
+      border: 4px solid $primary-dark; // рамка
+      box-shadow: 0 6px 12px rgba(255,140,66,0.5); // тень
+      margin-bottom: 1rem;
+      transform: none;
+      transition: none;
+      &:hover {
+        transform: none;
+      }
+    }
+
+    h2 {
+      color: $primary-dark;
+    }
+
+    p.accent {
+      color: $secondary-dark;
+    }
+  }
+
+  button {
+    @include btn($primary-dark, #fff);
+  }
+}
+
+// Адаптивность
+@media (max-width: 600px) {
+  body {
+    padding: 1rem;
+  }
+
+  .card {
+    max-width: 95%;
+    padding: 1.5rem;
+  }
+
+  button {
+    width: 100%;
+    font-size: 1rem;
+  }
+}
